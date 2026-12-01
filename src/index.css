@@ -1455,3 +1455,32 @@ footer p {
 .ajuda-bloco p a.more-btn,.ajuda-bloco p a.more-btn:hover,.ajuda-bloco p a.more-btn:visited{color:#fff;text-decoration:none;font-weight:700}
 .footer-credit{margin:10px 0 0;font-size:13px;opacity:.9}
 .footer-credit a{color:inherit;text-decoration:underline;font-weight:600}
+
+/* Guia de escolha: páginas detalhadas e aba Lattes */
+.guia-hub{margin:0 0 28px}.guia-hub h2{margin:0 0 6px;font-size:22px;color:var(--ink)}.guia-hub>p{margin:0 0 14px;color:#4f605a}
+.guia-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.guia-card{display:grid;gap:6px;align-content:start;text-align:left;background:#fff;border:1px solid #d8e0dc;border-radius:14px;padding:18px;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .15s,box-shadow .15s}
+.guia-card:hover{border-color:var(--green);box-shadow:0 6px 20px rgba(17,115,91,.12)}
+.guia-card small{color:#5b6b64;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.guia-card strong{font-size:18px}.guia-card span{color:#4f605a;font-size:14px;line-height:1.5}
+.guia-card em{color:var(--green);font-style:normal;font-weight:700;font-size:14px}
+.guia-voltar{margin:0 0 12px;font-size:14px}
+.guia-secao{scroll-margin-top:84px}
+.guia-lista{margin:0 0 6px;padding-left:20px;display:grid;gap:8px;color:#34443e;line-height:1.6}
+.guia-passos{margin:0 0 6px;padding:0;list-style:none;counter-reset:passo;display:grid;gap:14px}
+.guia-passos li{counter-increment:passo;display:grid;grid-template-columns:34px 1fr;column-gap:12px;row-gap:2px;color:#34443e;line-height:1.55}
+.guia-passos li::before{content:counter(passo);grid-row:1/3;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.guia-passos li strong{color:var(--ink)}
+.guia-aviso{border-radius:12px;padding:14px 16px;margin:12px 0;border:1px solid}
+.guia-aviso strong{display:block;margin-bottom:4px}.ajuda-bloco .guia-aviso p{margin:0}
+.guia-aviso.atencao{background:#fff3d6;border-color:#f0d48a;color:#5c3d00}.ajuda-bloco .guia-aviso.atencao p{color:#5c3d00}
+.guia-aviso.dica{background:#eaf5f0;border-color:#b9dccf;color:#0b4f3e}.ajuda-bloco .guia-aviso.dica p{color:#0b4f3e}
+.guia-tabela{overflow-x:auto;margin:10px 0}.guia-tabela table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5}
+.guia-tabela th,.guia-tabela td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #e3e9e6}
+.guia-tabela thead th{background:#eef5f2;color:var(--ink)}.guia-tabela tbody th{width:140px;color:#4f605a;font-weight:600}
+.lattes-check fieldset{border:1px solid #e3e9e6;border-radius:12px;margin:12px 0;padding:10px 16px}
+.lattes-check legend{font-weight:700;padding:0 6px;color:var(--ink)}
+.lattes-item{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;color:#34443e}
+.lattes-item input{margin-top:4px;width:18px;height:18px;accent-color:var(--green)}
+.lattes-progresso{display:flex;align-items:center;gap:12px;margin:8px 0}.lattes-progresso progress{flex:1;height:12px;accent-color:var(--green)}
+@media (max-width:1180px){.main-nav{gap:20px}}

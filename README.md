@@ -128,3 +128,11 @@ O arquivo da CAPES traz o grau de cada programa (`NM_GRAU_PROGRAMA`). O script g
 
 - Nome e LinkedIn do autor ficam em `src/config.ts` (`AUTHOR_NAME`, `LINKEDIN_URL`) e aparecem no rodapé e em Sobre e ajuda. Para incluir outras redes, acrescente os links no mesmo arquivo e nos dois componentes.
 - A contagem de visitas usa o **Vercel Web Analytics** pelo script do `index.html` (`/_vercel/insights/script.js`), sem instalar pacote. Ative em **Analytics** no painel da Vercel. Os dados aparecem lá depois de algumas visitas. As abas são a mesma página, então a Vercel conta visitas, e não cliques em cada aba.
+
+## Guia de escolha e Currículo Lattes
+
+- Cada caminho tem a própria página, com endereço próprio: `?aba=guia&tema=especializacao`, `mba`, `mestrado`, `doutorado` e `aluno-especial`. O botão voltar do navegador funciona entre elas.
+- O texto de todas as páginas fica em `src/data/guia.ts` (use `**negrito**` dentro dos textos). Para criar um tema novo, copie um bloco de `TEMAS` e dê um `slug` novo. A página e o cartão no Guia de escolha aparecem sozinhos.
+- A aba **Lattes** usa o tema `LATTES` do mesmo arquivo e um checklist (`LATTES_CHECKLIST`) cujas marcações ficam salvas no navegador.
+- `tests/guia.test.ts` confere os textos: slugs únicos, seções preenchidas, negrito aberto e fechado, tabelas com colunas certas e fontes com `https://`.
+- O conteúdo cita as regras vigentes (Resolução CNE/CES nº 1/2018) e a mudança em tramitação (Parecer CNE/CES 464/2026). Revise o aviso "Regras em mudança" quando o MEC homologar o parecer e atualize a data `REVISADO` em `guia.ts`.

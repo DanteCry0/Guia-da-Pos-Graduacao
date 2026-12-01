@@ -5,6 +5,9 @@ import Compare from "./Compare";
 import Ajuda from "./Ajuda.tsx";
 import Apoio from "./Apoio.tsx";
 import Modal from "./Modal.tsx";
+import { GuiaHub, GuiaTema } from "./Guia.tsx";
+import Lattes from "./Lattes.tsx";
+import { TEMAS } from "./data/guia.ts";
 import { norm as pnorm, notaFor, usePrograms } from "./programs";
 import { courses, duration, institutions, instOf, levelNames, type Course } from "./data/cursos.ts";
 import { callAreas, calls, callState, daysSince, fmtDate, isStale, statusOrder, type Call } from "./lib/editais.ts";
@@ -118,7 +121,7 @@ function Icon({
 }
 
 const qs = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
-const TABS = ["cursos", "editais", "guia", "programas", "quiz", "ajuda"] as const;
+const TABS = ["cursos", "editais", "guia", "programas", "quiz", "lattes", "ajuda"] as const;
 type Tab = (typeof TABS)[number];
 
 function Select({
@@ -150,6 +153,8 @@ function Select({
 
 export default function App() {
   const [tab, setTab] = useState<Tab>(TABS.find((t) => t === qs.get("aba")) ?? "cursos");
+  const [tema, setTema] = useState(qs.get("tema") ?? "");
+  const temaAtual = TEMAS.find((t) => t.slug === tema);
   const [query, setQuery] = useState(qs.get("q") ?? "");
   const [level, setLevel] = useState(qs.get("nivel") ?? "");
   const [area, setArea] = useState(qs.get("area") ?? "");
@@ -235,13 +240,14 @@ export default function App() {
   useEffect(() => {
     const p = new URLSearchParams();
     if (tab !== "cursos") p.set("aba", tab);
-    else
+    if (tab === "guia" && temaAtual) p.set("tema", temaAtual.slug);
+    if (tab === "cursos")
       Object.entries({ q: query, nivel: level, area, sub, uf: state, modo: mode, tipo: type, ordem: sort === "Relevância" ? "" : sort, salvos: onlySaved ? "1" : "" }).forEach(
         ([k, v]) => v && p.set(k, v),
       );
     const s = p.toString();
     window.history.replaceState(null, "", window.location.pathname + (s ? `?${s}` : "") + window.location.hash);
-  }, [tab, query, level, area, sub, state, mode, type, sort, onlySaved]);
+  }, [tab, temaAtual, query, level, area, sub, state, mode, type, sort, onlySaved]);
   const cmpItems = cmp.map((k) => allCourses.find((c) => c.key === k)).filter(Boolean) as Course[];
   const toggleCmp = (k: string) => setCmp((c) => (c.includes(k) ? c.filter((x) => x !== k) : c.length < 3 ? [...c, k] : c));
   const copyLink = async () => {
@@ -268,6 +274,29 @@ export default function App() {
     setType("");
     setOnlySaved(false);
   };
+  // Páginas do guia: cada tema tem o próprio endereço e entra no histórico (o botão voltar do navegador funciona).
+  const abrirTema = (slug: string) => {
+    setTab("guia");
+    setTema(slug);
+    const p = new URLSearchParams({ aba: "guia" });
+    if (slug) p.set("tema", slug);
+    window.history.pushState(null, "", `${window.location.pathname}?${p}`);
+    window.scrollTo({ top: 0 });
+  };
+  useEffect(() => {
+    const onPop = () => {
+      const q = new URLSearchParams(window.location.search);
+      setTab(TABS.find((t) => t === q.get("aba")) ?? "cursos");
+      setTema(q.get("tema") ?? "");
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  useEffect(() => {
+    document.title =
+      tab === "guia" && temaAtual ? `${temaAtual.titulo}: guia de pós-graduação | PósGuia` : tab === "lattes" ? "Dicas para o Currículo Lattes | PósGuia" : "PósGuia";
+  }, [tab, temaAtual]);
+
   const goToCourses = (selectedLevel?: string) => {
     if (selectedLevel) setLevel(selectedLevel);
     setTab("cursos");
@@ -373,6 +402,7 @@ export default function App() {
                 ["guia", "Guia de escolha"],
                 ["programas", "Programas CAPES"],
                 ["quiz", "Quiz"],
+                ["lattes", "Lattes"],
                 ["ajuda", "Sobre e ajuda"],
               ] as const
             ).map(([id, label]) => (
@@ -382,6 +412,7 @@ export default function App() {
                 aria-current={tab === id ? "page" : undefined}
                 onClick={() => {
                   setTab(id);
+                  if (id === "guia") setTema("");
                   setMenuOpen(false);
                 }}
               >
@@ -644,6 +675,7 @@ export default function App() {
         />
       )}
 
+      {tab === "lattes" && <Lattes onAbrir={abrirTema} />}
       {tab === "ajuda" && <Ajuda />}
       {showApoio && (
         <Modal title="Apoie o PósGuia" onClose={() => setShowApoio(false)}>
@@ -808,7 +840,23 @@ export default function App() {
         </main>
       )}
 
-      {tab === "guia" && (
+      {tab === "guia" && temaAtual && (
+        <GuiaTema
+          slug={temaAtual.slug}
+          onVoltar={() => abrirTema("")}
+          onAbrir={abrirTema}
+          onVerCursos={(nivel) => goToCourses(nivel)}
+          onProgramas={() => {
+            setTab("programas");
+            window.scrollTo({ top: 0 });
+          }}
+          onLattes={() => {
+            setTab("lattes");
+            window.scrollTo({ top: 0 });
+          }}
+        />
+      )}
+      {tab === "guia" && !temaAtual && (
         <main className="page-content">
           <div className="page-hero guide-hero">
             <div>
@@ -826,6 +874,13 @@ export default function App() {
               </span>
             </div>
           </div>
+          <GuiaHub
+            onAbrir={abrirTema}
+            onLattes={() => {
+              setTab("lattes");
+              window.scrollTo({ top: 0 });
+            }}
+          />
           <section className="guide-intro">
             <div className="guide-copy">
               <span className="step-number">01</span>
